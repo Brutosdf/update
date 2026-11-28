@@ -3,7 +3,7 @@ name: Discord - Atualizações do Brutos
 on:
   push:
     branches: [main]
-    paths: [version.json]
+    paths: [version.json, '.github/discord-test.json']
   workflow_dispatch:
 
 permissions:
@@ -37,13 +37,17 @@ jobs:
           version = data["version"]
           if not re.fullmatch(r"\d+\.\d+\.\d+(?:\.\d+)?", version):
               raise SystemExit("Versao invalida.")
+          test = os.environ["EVENT_NAME"] == "workflow_dispatch"
           if os.environ["EVENT_NAME"] == "push":
               before = os.environ.get("BEFORE_SHA", "")
               if re.fullmatch(r"[0-9a-f]{40}", before) and before != "0"*40:
                   old = subprocess.run(["git", "show", before + ":version.json"], capture_output=True, text=True)
                   if old.returncode == 0 and json.loads(old.stdout.lstrip("\ufeff")).get("version") == version:
-                      print("Mesma versao: nenhum anuncio.")
-                      raise SystemExit(0)
+                      changed = subprocess.run(["git", "diff", "--name-only", before, "HEAD", "--", ".github/discord-test.json"], capture_output=True, text=True, check=True)
+                      if not changed.stdout.strip():
+                          print("Mesma versao: nenhum anuncio.")
+                          raise SystemExit(0)
+                      test = True
           url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
           p = urlsplit(url)
           if p.scheme != "https" or p.netloc != "discord.com" or not re.fullmatch(r"/api/webhooks/\d+/[A-Za-z0-9_-]+", p.path) or p.query or p.fragment:
@@ -63,6 +67,10 @@ jobs:
                   "footer":{"text":"Brutos Optimizer • Atualizações oficiais"}
               }]
           }
+          if test:
+              payload["embeds"][0]["title"] = "🧪 Teste de notificações"
+              payload["embeds"][0]["description"] = "Teste do sistema automático de atualizações. Nenhuma nova versão foi lançada."
+              payload["embeds"][0]["fields"][1]["value"] = "Teste"
           request = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
               headers={"Content-Type":"application/json","User-Agent":"BrutosUpdates/1.0"}, method="POST")
           try:
