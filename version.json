@@ -1,1 +1,9 @@
-{"version":"0.4.50","url":"https://github.com/Brutosdf/update/releases/latest","notes":"Versão 0.4.50: Novos ajustes de serviços e privacidade, pesquisa do Windows sem sugestões online, reinício automático e manual do Explorer e otimizações do Microsoft Edge. Ajustes reversíveis com integração à busca e ao histórico.","minVersion":"","directInstaller":"https://github.com/Brutosdf/update/releases/download/v0.4.50/BrutosOptimizer.exe","sha256":"6d32ad3a5bdccf451c0bffdd57d45a82732c9c27211d13d39037ca070ddd727f","size":70187543}
+{
+  "version": "0.4.51",
+  "url": "https://github.com/Brutosdf/update/releases/latest",
+  "notes": "Versão 0.4.51: Segurança de licenciamento reforçada, validação periódica de sessões online, controle de computadores autorizados e melhorias internas de proteção e monitoramento.",
+  "minVersion": "",
+  "directInstaller": "https://github.com/Brutosdf/update/releases/download/v0.4.51/BrutosOptimizer.exe",
+  "sha256": "4ba973ed988255db12f537ee85171380466548a3c6633dd87ed3e43b9db183da",
+  "size": 70195211
+}
