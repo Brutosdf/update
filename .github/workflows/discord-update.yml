@@ -1,0 +1,75 @@
+name: Discord - Atualizações do Brutos
+
+on:
+  push:
+    branches: [main]
+    paths: [version.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brutos-update-discord
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Anunciar atualização
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_UPDATE_WEBHOOK }}
+          BEFORE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request, urllib.error
+          from urllib.parse import urlsplit
+          with open("version.json", encoding="utf-8-sig") as f:
+              data = json.load(f)
+          version = data["version"]
+          if not re.fullmatch(r"\d+\.\d+\.\d+(?:\.\d+)?", version):
+              raise SystemExit("Versao invalida.")
+          if os.environ["EVENT_NAME"] == "push":
+              before = os.environ.get("BEFORE_SHA", "")
+              if re.fullmatch(r"[0-9a-f]{40}", before) and before != "0"*40:
+                  old = subprocess.run(["git", "show", before + ":version.json"], capture_output=True, text=True)
+                  if old.returncode == 0 and json.loads(old.stdout.lstrip("\ufeff")).get("version") == version:
+                      print("Mesma versao: nenhum anuncio.")
+                      raise SystemExit(0)
+          url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+          p = urlsplit(url)
+          if p.scheme != "https" or p.netloc != "discord.com" or not re.fullmatch(r"/api/webhooks/\d+/[A-Za-z0-9_-]+", p.path) or p.query or p.fragment:
+              raise SystemExit("Configure o secret DISCORD_UPDATE_WEBHOOK com a URL valida do Discord.")
+          download = "https://github.com/Brutosdf/update/releases/tag/v" + version
+          notes = str(data.get("notes") or "Confira as novidades na release oficial.")[:3500]
+          payload = {
+              "username": "Brutos Updates",
+              "allowed_mentions": {"parse": []},
+              "embeds": [{
+                  "title": "🚀 Nova atualização disponível!",
+                  "description": "**Brutos Optimizer — v" + version + "**\n\n" + notes,
+                  "color": 16762394,
+                  "fields": [{"name":"Versão","value":version,"inline":True},
+                             {"name":"Status","value":"🟢 Disponível","inline":True},
+                             {"name":"Download","value":"[Acessar release oficial](" + download + ")"}],
+                  "footer":{"text":"Brutos Optimizer • Atualizações oficiais"}
+              }]
+          }
+          request = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+              headers={"Content-Type":"application/json","User-Agent":"BrutosUpdates/1.0"}, method="POST")
+          try:
+              with urllib.request.urlopen(request, timeout=15) as response:
+                  print("Discord: HTTP", response.status)
+          except urllib.error.HTTPError as exc:
+              raise SystemExit("Discord recusou o envio: HTTP " + str(exc.code)) from None
+          except Exception:
+              raise SystemExit("Falha de conexao com Discord.") from None
+          PY
