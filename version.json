@@ -1,9 +1,9 @@
 {
-  "version": "0.4.52",
+  "version": "0.4.53",
   "url": "https://github.com/Brutosdf/update/releases/latest",
-  "notes": "Versão 0.4.52: Barra lateral reorganizada, configurações mais limpas, painel flutuante em Aparência, central de recuperação unificada, correção na listagem de pontos de restauração, melhorias de contraste e pesquisa interna.",
+  "notes": "Versão 0.4.53: Melhorias na segurança das licenças, identificação de dispositivos em ativações recusadas, autorização rápida de computadores pelo site e Discord, monitoramento do servidor e correções de estabilidade.",
   "minVersion": "",
-  "directInstaller": "https://github.com/Brutosdf/update/releases/download/v0.4.52/BrutosOptimizer.exe",
-  "sha256": "fac25eb326ac79101542d797d2b9949575f62f79e60e35082856e779c36c83d3",
-  "size": 70193894
+  "directInstaller": "https://github.com/Brutosdf/update/releases/download/v0.4.53/BrutosOptimizer.exe",
+  "sha256": "0cb4532c8598fde2e5f803bfa26092b20e96747dfa0213c93a165bb3c4707a2e",
+  "size": 70194132
 }
