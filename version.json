@@ -1,9 +1,9 @@
 {
-  "version": "0.4.53",
+  "version": "0.4.54",
   "url": "https://github.com/Brutosdf/update/releases/latest",
-  "notes": "Versão 0.4.53: Melhorias na segurança das licenças, identificação de dispositivos em ativações recusadas, autorização rápida de computadores pelo site e Discord, monitoramento do servidor e correções de estabilidade.",
+  "notes": "Versão 0.4.54: Mini atualização de estabilidade com correções de bugs no overlay, Game Booster, recuperação de ajustes, limpeza, DNS, monitoramento e atualizador.",
   "minVersion": "",
-  "directInstaller": "https://github.com/Brutosdf/update/releases/download/v0.4.53/BrutosOptimizer.exe",
-  "sha256": "0cb4532c8598fde2e5f803bfa26092b20e96747dfa0213c93a165bb3c4707a2e",
-  "size": 70194132
+  "directInstaller": "https://github.com/Brutosdf/update/releases/download/v0.4.54/BrutosOptimizer.exe",
+  "sha256": "a49138dc1cb26b9b434e6ed61e6f2a80880ff4a42abfdf3bdfa0d299bd417c85",
+  "size": 70201732
 }
