@@ -1,9 +1,9 @@
 {
-  "version": "0.4.55",
+  "version": "0.4.56",
   "url": "https://github.com/Brutosdf/update/releases/latest",
-  "notes": "Versão 0.4.55: Migração do sistema de licenças para Cloudflare, melhorias na autenticação, cadastro automático de keys e autorizações de computadores pelo Discord.",
+  "notes": "Versão 0.4.56: Brutos Smart Scan, Brutos Profiles, otimização completa de memória RAM, foto de perfil personalizada, confirmações modernas, opção de encerramento completo e melhorias na barra flutuante.",
   "minVersion": "",
-  "directInstaller": "https://github.com/Brutosdf/update/releases/download/v0.4.55/BrutosOptimizer.exe",
-  "sha256": "3ac501704c2e3fdf86a76f8bcbd59ae3991776bd12fd443fbe4ae34491407843",
-  "size": 70195735
+  "directInstaller": "https://github.com/Brutosdf/update/releases/download/v0.4.56/BrutosOptimizer.exe",
+  "sha256": "dc80deb374414a5cbbf3c9862493370d19489f557066ccec62fc16656d6ff0b3",
+  "size": 70220774
 }
